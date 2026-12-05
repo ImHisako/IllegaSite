@@ -1,21 +1,28 @@
 const header = document.querySelector("[data-header]");
 const menuToggle = document.querySelector("[data-menu-toggle]");
+const syncMenuLabel = () => {
+    const label = header?.classList.contains("menu-open") ? "Close navigation" : "Open navigation";
+    menuToggle?.setAttribute("aria-label", siteLanguage.text(label));
+};
 
 const closeMenu = () => {
     header?.classList.remove("menu-open");
     menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
+    syncMenuLabel();
 };
+
+syncMenuLabel();
+document.addEventListener("site-language-change", syncMenuLabel);
 
 menuToggle?.addEventListener("click", () => {
     const isOpen = header?.classList.toggle("menu-open") ?? false;
     menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    syncMenuLabel();
     if (isOpen) header?.querySelector(".nav-links a")?.focus();
     else menuToggle.focus();
 });
 
-header?.querySelectorAll(".nav-links a").forEach(link => {
+document.querySelectorAll(".nav-links a, a[href$='#download']").forEach(link => {
     link.addEventListener("click", closeMenu);
 });
 
@@ -24,7 +31,7 @@ document.addEventListener("pointerdown", event => {
 });
 
 window.addEventListener("resize", () => {
-    if (window.innerWidth > 980) closeMenu();
+    if (window.innerWidth > 1120) closeMenu();
 });
 
 const syncHeader = () => {
@@ -44,113 +51,112 @@ document.querySelectorAll(".faq-list details").forEach(item => {
     });
 });
 
-const downloadModal = document.querySelector("[data-download-modal]");
-const downloadDialog = downloadModal?.querySelector(".download-dialog");
-const downloadClose = document.querySelector("[data-download-close]");
-const latestInstallerLink = document.querySelector("[data-latest-installer-link]");
-const downloadStatus = document.querySelector("[data-download-status]");
-const fallbackInstaller = {
-    name: "Equilotl.exe",
-    url: "https://github.com/ImHisako/IllegalcordInstaller/releases/download/v1.6/Equilotl.exe",
-    tag: "v1.6"
-};
-let latestInstallerPromise;
-let lastModalTrigger;
+const downloadTabs = document.querySelector("[data-download-tabs]");
+if (downloadTabs) {
+    const tabs = [...downloadTabs.querySelectorAll("[role='tab']")];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+    const platform = (navigator.userAgentData?.platform || navigator.platform).toLowerCase();
+    const isMobileOrChromeOS = navigator.userAgentData?.mobile
+        || /Android|iPhone|iPad|iPod|CrOS/i.test(navigator.userAgent);
+    const platformPatterns = { windows: /^win/, linux: /^linux/ };
+    const detectedTab = isMobileOrChromeOS
+        ? undefined
+        : tabs.find(tab => platformPatterns[tab.dataset.platform].test(platform));
 
-const setInstaller = installer => {
-    if (latestInstallerLink) {
-        latestInstallerLink.href = installer.url;
-        latestInstallerLink.textContent = installer.name;
-    }
+    const selectTab = selectedTab => {
+        tabs.forEach((tab, index) => {
+            const isSelected = tab === selectedTab;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+            panels[index].hidden = !isSelected;
+        });
+    };
 
-    if (downloadStatus) {
-        downloadStatus.textContent = `Selected installer: ${installer.name} from ${installer.tag}.`;
-    }
-};
-
-const loadLatestInstaller = async () => {
-    if (latestInstallerPromise) return latestInstallerPromise;
-
-    latestInstallerPromise = fetch("https://api.github.com/repos/ImHisako/IllegalcordInstaller/releases/latest", {
-        headers: { Accept: "application/vnd.github+json" }
-    })
-        .then(response => {
-            if (!response.ok) throw new Error("GitHub release lookup failed");
-            return response.json();
-        })
-        .then(release => {
-            const assets = Array.isArray(release.assets) ? release.assets : [];
-            const installerAsset =
-                assets.find(asset => /^Equilotl\.exe$/i.test(asset.name))
-                ?? assets.find(asset => /\.exe$/i.test(asset.name));
-
-            if (!installerAsset?.browser_download_url) {
-                throw new Error("No Windows installer asset found");
-            }
-
-            return {
-                name: installerAsset.name,
-                url: installerAsset.browser_download_url,
-                tag: release.tag_name || release.name || "latest release"
-            };
-        })
-        .catch(() => fallbackInstaller);
-
-    return latestInstallerPromise;
-};
-
-const openDownloadModal = trigger => {
-    if (!downloadModal) return;
-    lastModalTrigger = trigger;
-    closeMenu();
-    downloadModal.hidden = false;
-    document.body.classList.add("modal-open");
-    downloadClose?.focus();
-
-    if (downloadStatus) downloadStatus.textContent = "Checking latest installer...";
-    void loadLatestInstaller().then(setInstaller);
-};
-
-const closeDownloadModal = () => {
-    if (!downloadModal || downloadModal.hidden) return;
-    downloadModal.hidden = true;
-    document.body.classList.remove("modal-open");
-    lastModalTrigger?.focus();
-};
-
-document.querySelectorAll("[data-download-trigger]").forEach(trigger => {
-    trigger.addEventListener("click", event => {
-        event.preventDefault();
-        openDownloadModal(trigger);
+    tabs.forEach((tab, index) => {
+        const panel = panels[index];
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        panel.tabIndex = 0;
+        tab.addEventListener("click", () => selectTab(tab));
     });
-});
 
-downloadClose?.addEventListener("click", closeDownloadModal);
+    downloadTabs.addEventListener("keydown", event => {
+        const currentIndex = tabs.indexOf(event.target);
+        if (currentIndex === -1) return;
 
-downloadModal?.addEventListener("click", event => {
-    if (event.target === downloadModal) closeDownloadModal();
-});
+        let nextIndex;
+        switch (event.key) {
+            case "ArrowLeft":
+                nextIndex = (currentIndex + tabs.length - 1) % tabs.length;
+                break;
+            case "ArrowRight":
+                nextIndex = (currentIndex + 1) % tabs.length;
+                break;
+            case "Home":
+                nextIndex = 0;
+                break;
+            case "End":
+                nextIndex = tabs.length - 1;
+                break;
+            default:
+                return;
+        }
+
+        event.preventDefault();
+        selectTab(tabs[nextIndex]);
+        tabs[nextIndex].focus();
+    });
+
+    if (detectedTab) {
+        const badge = document.createElement("span");
+        badge.className = "download-detected";
+        const syncBadge = () => { badge.textContent = siteLanguage.text("Detected"); };
+        syncBadge();
+        document.addEventListener("site-language-change", syncBadge);
+        detectedTab.append(badge);
+    }
+
+    selectTab(detectedTab ?? tabs[0]);
+    downloadTabs.hidden = false;
+}
+
+const installerLinks = document.querySelectorAll("[data-installer]");
+const installerNames = {
+    x64: [/^(?:Illegalotl|Equilotl)[-_](?:x64|amd64)\.exe$/i, /^Illegalotl\.exe$/i, /^Equilotl\.exe$/i],
+    arm64: [/^Illegalotl[-_]arm64\.exe$/i, /^Equilotl[-_]arm64\.exe$/i]
+};
+
+const updateInstallerLinks = async () => {
+    const response = await fetch("https://api.github.com/repos/ImHisako/IllegalcordInstaller/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!response.ok) return;
+
+    const { assets, tag_name: version } = await response.json();
+    if (!Array.isArray(assets) || !version) return;
+
+    installerLinks.forEach(link => {
+        for (const pattern of installerNames[link.dataset.installer]) {
+            const asset = assets.find(item => pattern.test(item.name) && item.browser_download_url);
+            if (!asset) continue;
+
+            link.href = asset.browser_download_url;
+            link.querySelector("[data-installer-file]").textContent = `${asset.name} · ${version}`;
+            break;
+        }
+    });
+};
+
+if (installerLinks.length) {
+    updateInstallerLinks().catch(() => {
+        // The HTML links point to a published release when GitHub's API is unavailable.
+    });
+}
 
 window.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        if (downloadModal && !downloadModal.hidden) closeDownloadModal();
-        else if (header?.classList.contains("menu-open")) {
-            closeMenu();
-            menuToggle?.focus();
-        }
-    }
-
-    if (event.key !== "Tab" || !downloadModal || downloadModal.hidden || !downloadDialog) return;
-    const focusable = [...downloadDialog.querySelectorAll("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])")];
-    if (focusable.length === 0) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+    if (event.key === "Escape" && header?.classList.contains("menu-open")) {
+        closeMenu();
+        menuToggle?.focus();
     }
 });
 

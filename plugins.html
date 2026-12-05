@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse Illegalcord's plugin catalog by collection or author, read what each plugin does, and inspect available source links on GitHub.">
+    <title>Plugin Catalog | Illegalcord</title>
+    <link rel="icon" type="image/png" href="Illegalcord.png">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="translations.js"></script>
+    <script defer src="i18n.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="plugins-data.js"></script>
+    <script defer src="plugins-translations.js"></script>
+    <script defer src="plugins.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header" data-header>
+        <a class="brand" href="index.html#top" aria-label="Illegalcord home">
+            <img src="Illegalcord.png" alt="">
+            <span>Illegalcord</span>
+        </a>
+        <nav class="nav-links" id="site-nav" aria-label="Primary navigation">
+            <a href="plugins.html" aria-current="page">Plugins</a>
+            <a href="index.html#compare">Compare</a>
+            <a href="index.html#docs">Docs</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="about.html">About</a>
+            <a href="privacy.html">Privacy</a>
+            <a class="mobile-community" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
+        </nav>
+        <div class="header-actions">
+            <a class="nav-download" href="index.html#download">Download</a>
+            <a class="nav-cta" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" data-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main class="catalog-page" id="top">
+        <header class="catalog-heading">
+            <h1>Plugin catalog</h1>
+            <p>Browse plugins and built-in modules from Vencord, Equicord, and Illegalcord.</p>
+        </header>
+
+        <form class="catalog-filters" id="catalog-filter-form" role="search" aria-label="Plugin filters" hidden>
+            <div class="catalog-collections" role="group" aria-label="Plugin collection">
+                <button type="button" data-collection="" aria-pressed="true">All collections</button>
+                <button type="button" data-collection="vencord" aria-pressed="false">Vencord</button>
+                <button type="button" data-collection="equicord" aria-pressed="false">Equicord</button>
+                <button type="button" data-collection="illegalcord" aria-pressed="false">Illegalcord</button>
+            </div>
+            <div class="catalog-fields">
+                <label for="plugin-query">
+                    Search plugins
+                    <input type="search" id="plugin-query" name="query" placeholder="Name, feature, or author" autocomplete="off">
+                </label>
+                <label for="plugin-author">
+                    Author
+                    <input type="search" id="plugin-author" name="author" list="plugin-author-options" placeholder="Type a developer name" autocomplete="off">
+                </label>
+                <datalist id="plugin-author-options"></datalist>
+            </div>
+        </form>
+
+        <div class="catalog-summary" hidden>
+            <p id="catalog-count" role="status"></p>
+            <button type="reset" form="catalog-filter-form" class="catalog-reset" hidden>Clear filters</button>
+        </div>
+        <p id="catalog-empty" hidden>No plugins match your filters.</p>
+        <div id="catalog-results"></div>
+        <noscript><p>Enable JavaScript to browse the plugin catalog.</p></noscript>
+    </main>
+
+    <template id="catalog-group-template">
+        <section class="catalog-group">
+            <header class="catalog-group-heading">
+                <h2></h2>
+                <code></code>
+            </header>
+            <div class="catalog-plugin-list"></div>
+        </section>
+    </template>
+    <template id="catalog-plugin-template">
+        <article class="catalog-plugin">
+            <div class="catalog-plugin-copy">
+                <h3></h3>
+                <p></p>
+                <div class="catalog-plugin-policies" hidden>
+                    <a href="privacy.html#client-data">Privacy Policy</a>
+                    <a href="responsible-use.html#sensitive-plugins">Responsible use</a>
+                </div>
+            </div>
+            <ul class="catalog-authors" aria-label="Authors"></ul>
+            <a class="button secondary catalog-source" target="_blank" rel="noreferrer"><span class="catalog-source-label">View source</span> <span aria-hidden="true">↗</span></a>
+            <span class="catalog-source-note" hidden>Overview only</span>
+        </article>
+    </template>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Illegalcord</strong>
+            <span>Open-source Discord client mod. Use responsibly.</span>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="index.html#download">Download</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="security.html">Security</a>
+            <a href="responsible-use.html">Responsible use</a>
+            <a href="https://illegalcord.mintlify.site/" target="_blank" rel="noreferrer">Documentation</a>
+        </div>
+    </footer>
+</body>
+</html>

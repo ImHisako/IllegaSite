@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn what data the Illegalcord client and website handle, when optional plugins connect to third parties, and how to manage stored data.">
+    <title>Privacy Policy | Illegalcord</title>
+    <link rel="icon" type="image/png" href="Illegalcord.png">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="translations.js"></script>
+    <script defer src="i18n.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header" data-header>
+        <a class="brand" href="index.html#top" aria-label="Illegalcord home">
+            <img src="Illegalcord.png" alt="">
+            <span>Illegalcord</span>
+        </a>
+        <nav class="nav-links" id="site-nav" aria-label="Primary navigation">
+            <a href="plugins.html">Plugins</a>
+            <a href="index.html#compare">Compare</a>
+            <a href="index.html#docs">Docs</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="about.html">About</a>
+            <a href="privacy.html" aria-current="page">Privacy</a>
+            <a class="mobile-community" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
+        </nav>
+        <div class="header-actions">
+            <a class="nav-download" href="index.html#download">Download</a>
+            <a class="nav-cta" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" data-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main class="policy-page" id="top">
+        <header class="policy-heading">
+            <nav class="policy-nav" aria-label="Project policies">
+                <a href="privacy.html" aria-current="page">Privacy Policy</a>
+                <a href="security.html">Security</a>
+                <a href="responsible-use.html">Responsible use</a>
+            </nav>
+            <h1 id="policy-title">Privacy Policy</h1>
+            <p>Data handling in the Illegalcord client, its bundled plugins, and this website.</p>
+        </header>
+
+        <div class="policy-layout">
+            <aside class="policy-sidebar">
+                <nav class="policy-index" aria-label="On this page">
+                    <p>On this page</p>
+                    <ul>
+                        <li><a href="#project-collection">Project data collection</a></li>
+                        <li><a href="#client-data">Data handled by the client</a></li>
+                        <li><a href="#third-parties">External services and requests</a></li>
+                        <li><a href="#retention">Local storage, retention, and rights</a></li>
+                        <li><a href="#credentials">Credentials and sensitive data</a></li>
+                        <li><a href="#website">This website</a></li>
+                        <li><a href="#changes">Accuracy and changes</a></li>
+                    </ul>
+                </nav>
+                <a class="policy-origin" href="https://github.com/ImHisako/Illegalcord/blob/main/PRIVACY_POLICY.md">Official Privacy Notice <span aria-hidden="true">↗</span></a>
+            </aside>
+
+            <article class="policy-content" aria-labelledby="policy-title">
+                <section id="project-collection" aria-labelledby="project-collection-title">
+                    <h2 id="project-collection-title">Project data collection</h2>
+                    <p>The reviewed client has no mandatory Illegalcord account, analytics identifier, or installation registry. The notice identifies no project-operated token collection. Maintainers may learn about you through support, reports, community participation, contributions, or separately identified services.</p>
+                </section>
+
+                <section id="client-data" aria-labelledby="client-data-title">
+                    <h2 id="client-data-title">Data handled by the client</h2>
+                    <p>Enabled extensions can handle data available to Discord, including account details, identifiers, messages, relationships, presence, and voice activity. Local files can include settings, diagnostic reports, logs, and message previews.</p>
+                    <p>Discord describes how it handles account details, user content, and usage information in its own notice. <a href="https://discord.com/privacy">Discord Privacy Policy</a></p>
+                </section>
+
+                <section id="third-parties" aria-labelledby="third-parties-title">
+                    <h2 id="third-parties-title">External services and requests</h2>
+                    <p>Plugins can send identifiers, search terms, uploads, webhooks, and connection metadata to independent providers. Requests can start on use, on plugin startup, or while loading remote images, checking for updates, or syncing settings.</p>
+                    <p>OSINTToolkit lookups to CordCat and GeoSeeer are user-triggered. CordCat describes its breach-data sources, search history, and request-log retention in its own notice. <a href="https://cord.cat/privacy/">CordCat Privacy Policy</a> · <a href="https://cord.cat/terms/">CordCat terms</a></p>
+                    <p>A restart may be required to stop a plugin. Outstanding requests and separately running programs can continue. Consult the official notice for service-specific triggers and shutdown behavior. <a href="https://github.com/ImHisako/Illegalcord/blob/main/PRIVACY_POLICY.md#when-requests-to-external-services-are-made">External request details</a></p>
+                </section>
+
+                <section id="retention" aria-labelledby="retention-title">
+                    <h2 id="retention-title">Local storage, retention, and rights</h2>
+                    <p>Local logs, previews, files, reports, and settings can survive disabling or uninstalling a plugin. Providers set retention for records they receive.</p>
+                    <p>Before handling someone else’s data, check your obligations. Tell people how you process their data where required, keep only what you need, and restrict access. Direct requests for access, correction, erasure, restriction, or objection to the organization responsible for the records. <a href="responsible-use.html#privacy-and-third-parties">Responsible use</a> · <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR, Articles 5 and 12–21</a></p>
+                </section>
+
+                <section id="credentials" aria-labelledby="credentials-title">
+                    <h2 id="credentials-title">Credentials and sensitive data</h2>
+                    <p>GhostSelfbot’s optional autofill can leave the Discord token in local files accessible to an independent program. ClanSwitcher and BoostCounts use Discord credentials. NoDevtoolsWarning affects console protection. Other plugins can use separate service credentials.</p>
+                    <p>Protect Discord tokens, provider keys, and webhook secrets. If you suspect exposure, follow the private reporting and revocation guidance. <a href="security.html#private-report">Security reporting</a></p>
+                </section>
+
+                <section id="website" aria-labelledby="website-title">
+                    <h2 id="website-title">This website</h2>
+                    <p>The site code provides public pages and filters the plugin catalog in your browser. Your language choice is saved in this browser. The homepage can contact GitHub to check installer release information. Visiting a linked site sends a separate request to that provider.</p>
+                    <p>When this site is served through Netlify, the hosting provider can process connection information such as IP addresses and browser details. <a href="https://www.netlify.com/privacy/">Netlify Privacy Statement</a></p>
+                </section>
+
+                <section id="changes" aria-labelledby="changes-title">
+                    <h2 id="changes-title">Accuracy and changes</h2>
+                    <p>External lookup results can be incomplete, inaccurate, outdated, or improperly sourced. Review changes in the official notice as integrations evolve. <a href="https://github.com/ImHisako/Illegalcord/blob/main/PRIVACY_POLICY.md">Current Privacy Notice</a></p>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Illegalcord</strong>
+            <span>Open-source Discord client mod. Use responsibly.</span>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="plugins.html">Plugins</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="security.html">Security</a>
+            <a href="responsible-use.html">Responsible use</a>
+        </div>
+    </footer>
+</body>
+</html>

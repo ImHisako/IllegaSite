@@ -7,6 +7,9 @@
     <title>Illegalcord | More control over your Discord client</title>
     <link rel="icon" type="image/png" href="Illegalcord.png">
     <link rel="stylesheet" href="styles.css">
+    <script defer src="translations.js"></script>
+    <script defer src="i18n.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -16,15 +19,16 @@
             <span>Illegalcord</span>
         </a>
         <nav class="nav-links" id="site-nav" aria-label="Primary navigation">
-            <a href="#plugins">Plugins</a>
+            <a href="plugins.html">Plugins</a>
             <a href="#compare">Compare</a>
             <a href="#docs">Docs</a>
             <a href="#faq">FAQ</a>
             <a href="about.html">About</a>
+            <a href="privacy.html">Privacy</a>
             <a class="mobile-community" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
         </nav>
         <div class="header-actions">
-            <a class="nav-download" href="#download" data-download-trigger>Download</a>
+            <a class="nav-download" href="#download">Download</a>
             <a class="nav-cta" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
         </div>
         <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" data-menu-toggle>
@@ -47,7 +51,7 @@
                 <h1 id="hero-title">Illegalcord</h1>
                 <p class="hero-copy">More control over Discord: deeper plugins, sharper streaming, stereo voice, privacy experiments, and tools to understand your client.</p>
                 <div class="hero-actions">
-                    <a class="button primary" href="#download" data-download-trigger>Download Illegalcord</a>
+                    <a class="button primary" href="#download">Download Illegalcord</a>
                     <a class="button secondary" href="https://illegalcord.mintlify.site/" target="_blank" rel="noreferrer">Read docs</a>
                     <a class="text-link" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Join Telegram <span aria-hidden="true">↗</span></a>
                 </div>
@@ -70,6 +74,78 @@
             <div>
                 <strong>PoC</strong>
                 <span>privacy and research tools</span>
+            </div>
+        </section>
+
+        <section class="section download-section" id="download" aria-labelledby="download-title">
+            <h2 id="download-title">Download Illegalcord</h2>
+            <div class="download-picker">
+                <div class="download-tabs" role="tablist" aria-label="Operating system" data-download-tabs hidden>
+                    <button class="download-tab" type="button" role="tab" id="download-tab-windows" aria-controls="download-windows" aria-selected="true" data-platform="windows">Windows</button>
+                    <button class="download-tab" type="button" role="tab" id="download-tab-linux" aria-controls="download-linux" aria-selected="false" tabindex="-1" data-platform="linux">Linux</button>
+                </div>
+                <div class="download-panels">
+                    <section class="download-panel" id="download-windows" aria-labelledby="download-windows-title">
+                        <h3 id="download-windows-title">Windows installers</h3>
+                        <p>Find your PC’s architecture in <strong>Settings → System → About → System&nbsp;type</strong>.</p>
+                        <ul class="download-options">
+                            <li>
+                                <a class="button primary download-option" href="https://github.com/ImHisako/IllegalcordInstaller/releases/download/v1.8/Illegalotl.exe" aria-label="Download for Windows x64" data-installer="x64">
+                                    <span>GUI (x64) <span aria-hidden="true">↓</span></span>
+                                    <span class="download-option-file" data-installer-file>Illegalotl.exe · v1.8</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="button light download-option" href="https://github.com/ImHisako/IllegalcordInstaller/releases/download/v1.8/Illegalotl-arm64.exe" aria-label="Download for Windows ARM64" data-installer="arm64">
+                                    <span>GUI (ARM64) <span aria-hidden="true">↓</span></span>
+                                    <span class="download-option-file" data-installer-file>Illegalotl-arm64.exe · v1.8</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <dl class="download-variants">
+                            <div>
+                                <dt>Command-line installer (CLI)</dt>
+                                <dd>x64 and ARM64</dd>
+                            </div>
+                        </dl>
+                        <a class="download-releases" href="https://github.com/ImHisako/IllegalcordInstaller/releases">All installer releases <span aria-hidden="true">↗</span></a>
+                    </section>
+                    <section class="download-panel" id="download-linux" aria-labelledby="download-linux-title">
+                        <h3 id="download-linux-title">Linux installers</h3>
+                        <div class="download-variants">
+                            <details>
+                                <summary>
+                                    <span>Combined GUI (Wayland and X11)</span>
+                                    <span class="download-variant-arch">x64 and ARM64</span>
+                                </summary>
+                                <p>The graphical installer selects Wayland or X11 when it starts.</p>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span>Wayland GUI</span>
+                                    <span class="download-variant-arch">x64 and ARM64</span>
+                                </summary>
+                                <p>Graphical installer for desktop sessions running Wayland.</p>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span>X11 GUI</span>
+                                    <span class="download-variant-arch">x64 and ARM64</span>
+                                </summary>
+                                <p>Graphical installer for desktop sessions running X11 (Xorg).</p>
+                            </details>
+                            <details>
+                                <summary>
+                                    <span>Command-line installer (CLI)</span>
+                                    <span class="download-variant-arch">x64 and ARM64</span>
+                                </summary>
+                                <p>Presents installer controls in a text interface inside the terminal.</p>
+                            </details>
+                        </div>
+                        <a class="download-releases" href="https://github.com/ImHisako/IllegalcordInstaller/releases">All installer releases <span aria-hidden="true">↗</span></a>
+                    </section>
+                </div>
+                <p class="download-archives">The installer source is also published as ZIP and TAR.GZ archives.</p>
             </div>
         </section>
 
@@ -96,6 +172,7 @@
             <div class="section-heading centered">
                 <p class="eyebrow">Plugin stack</p>
                 <h2 id="plugins-title">Three ecosystems. One client that refuses to stop at the polite version.</h2>
+                <a class="text-link" href="plugins.html">Browse the plugin catalog <span aria-hidden="true">↗</span></a>
             </div>
 
             <div class="plugin-grid">
@@ -275,17 +352,19 @@
             </div>
         </section>
 
-        <section class="section disclaimer-section" aria-labelledby="disclaimer-title">
+        <section class="section disclaimer-section" id="project-policies" aria-labelledby="disclaimer-title">
             <div class="section-heading">
-                <h2 id="disclaimer-title">Provocative name. Not an illegal client.</h2>
+                <h2 id="disclaimer-title">Legal status and responsible use</h2>
             </div>
             <div class="disclaimer-copy">
                 <p>
-                    Illegalcord does not endorse illegal activity, abuse, harassment, credential theft, malware, or platform harm. Sensitive features are presented as proof-of-concept, privacy, research, customization, or educational experiments.
+                    Illegalcord is an experimental proof of concept. Review the project’s authorized-use boundaries, how its plugins handle data, and the risk to your Discord account before using it.
                 </p>
-                <p>
-                    Modified clients can break, can be unstable, and can violate Discord's Terms of Service. That risk exists for Vencord, Equicord, Illegalcord, and every other modified Discord client. Use your own judgment, inspect the source, and avoid unofficial builds you cannot verify.
-                </p>
+                <div class="policy-related">
+                    <a class="button secondary" href="responsible-use.html">Read the responsible-use policy</a>
+                    <a class="text-link" href="privacy.html">Privacy Policy</a>
+                    <a class="text-link" href="security.html">Report a security issue</a>
+                </div>
             </div>
         </section>
 
@@ -345,15 +424,15 @@
                     </p>
                 </details>
                 <details>
-                    <summary>Is Illegalcord illegal?</summary>
+                    <summary>What is Illegalcord’s legal status?</summary>
                     <p>
-                        No. Illegalcord is not an illegal client, and the name is not an invitation to commit crimes or harm anyone. The "illegal" part is about breaking the pointless limits, unwritten rules, and closed-vision mindset around Vencord and Equicord. They built valuable foundations, but they also keep Discord modding inside a smaller box than it needs to be. Illegalcord exists to push past that box and unlock the real potential of a modified Discord client.
+                        Illegalcord is published as an experimental proof of concept. Your obligations depend on how you use the software, your authorization, the data involved, and applicable law. See <a class="inline-source" href="responsible-use.html">legal status and responsible use</a>.
                     </p>
                 </details>
                 <details>
                     <summary>Can Discord ban me for using Illegalcord?</summary>
                     <p>
-                        Yes, any modified Discord client can be against Discord's Terms of Service and can put your account at risk. That is true for Vencord, Equicord, Illegalcord, and other client mods. If you are already accepting that risk, Illegalcord argues you might as well use the client that gives you the strongest experience.
+                        Discord can suspend or terminate accounts for violations of its rules on unauthorized client modifications and self-bots. See <a class="inline-source" href="responsible-use.html#discord-rules">Discord rules and account risk</a>.
                     </p>
                 </details>
                 <details>
@@ -378,21 +457,6 @@
         </section>
     </main>
 
-    <div class="download-modal" data-download-modal hidden>
-        <div class="download-dialog" role="dialog" aria-modal="true" aria-labelledby="download-title">
-            <button class="download-close" type="button" data-download-close aria-label="Close download dialog">Close</button>
-            <p class="eyebrow">Download</p>
-            <h2 id="download-title">Windows user?</h2>
-            <p>
-                If you are using Windows, download <a class="inline-download" href="https://github.com/ImHisako/IllegalcordInstaller/releases/download/v1.8/Equilotl.exe" target="_blank" rel="noreferrer" data-latest-installer-link>Equilotl.exe</a> from the latest official Illegalcord installer release.
-            </p>
-            <p class="download-status" aria-live="polite" data-download-status>Checking latest installer...</p>
-            <div class="download-actions">
-                <a class="button secondary" href="https://github.com/ImHisako/IllegalcordInstaller/releases" target="_blank" rel="noreferrer">View all releases</a>
-            </div>
-        </div>
-    </div>
-
     <footer class="site-footer">
         <div>
             <strong>Illegalcord</strong>
@@ -400,12 +464,14 @@
         </div>
         <div class="footer-links">
             <a href="about.html">About</a>
-            <a href="#download" data-download-trigger>Download</a>
+            <a href="#download">Download</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="security.html">Security</a>
+            <a href="responsible-use.html">Responsible use</a>
             <a href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
             <a href="https://illegalcord.mintlify.site/" target="_blank" rel="noreferrer">Documentations</a>
         </div>
     </footer>
 
-    <script src="script.js"></script>
 </body>
 </html>

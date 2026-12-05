@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Use Illegalcord's private security contacts to report vulnerabilities, suspicious downloads, exposed credentials, privacy incidents, or abuse.">
+    <title>Security &amp; abuse reporting | Illegalcord</title>
+    <link rel="icon" type="image/png" href="Illegalcord.png">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="translations.js"></script>
+    <script defer src="i18n.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header" data-header>
+        <a class="brand" href="index.html#top" aria-label="Illegalcord home">
+            <img src="Illegalcord.png" alt="">
+            <span>Illegalcord</span>
+        </a>
+        <nav class="nav-links" id="site-nav" aria-label="Primary navigation">
+            <a href="plugins.html">Plugins</a>
+            <a href="index.html#compare">Compare</a>
+            <a href="index.html#docs">Docs</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="about.html">About</a>
+            <a href="privacy.html">Privacy</a>
+            <a class="mobile-community" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
+        </nav>
+        <div class="header-actions">
+            <a class="nav-download" href="index.html#download">Download</a>
+            <a class="nav-cta" href="https://t.me/Illegalcord" target="_blank" rel="noreferrer">Telegram</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" data-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main class="policy-page" id="top">
+        <header class="policy-heading">
+            <nav class="policy-nav" aria-label="Project policies">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="security.html" aria-current="page">Security</a>
+                <a href="responsible-use.html">Responsible use</a>
+            </nav>
+            <h1 id="policy-title">Security &amp; abuse reporting</h1>
+            <p>Privately report vulnerabilities, suspect builds, exposed secrets, privacy incidents, or abuse. Reports can be written in English or Italian.</p>
+        </header>
+
+        <div class="policy-layout">
+            <aside class="policy-sidebar">
+                <nav class="policy-index" aria-label="On this page">
+                    <p>On this page</p>
+                    <ul>
+                        <li><a href="#private-report">Private reporting channels</a></li>
+                        <li><a href="#report-details">What to include</a></li>
+                        <li><a href="#response">Assessment and disclosure</a></li>
+                        <li><a href="#scope">Scope and external components</a></li>
+                        <li><a href="#responsible-reporting">Responsible use</a></li>
+                    </ul>
+                </nav>
+                <a class="policy-origin" href="https://github.com/ImHisako/Illegalcord/blob/main/SECURITY.md">Official security policy <span aria-hidden="true">↗</span></a>
+            </aside>
+
+            <article class="policy-content" aria-labelledby="policy-title">
+                <section id="private-report" aria-labelledby="private-report-title">
+                    <h2 id="private-report-title">Private reporting channels</h2>
+                    <address class="policy-contacts">
+                        <a class="button primary" href="mailto:illegalcord@secria.me">illegalcord@secria.me</a>
+                        <a class="button secondary" href="https://t.me/benedicence">Telegram @benedicence</a>
+                    </address>
+                    <p>Report directly. Keep live credentials, private chats, and unredacted personal data out of reports and public channels. Revoke exposed credentials through their provider.</p>
+                </section>
+
+                <section id="report-details" aria-labelledby="report-details-title">
+                    <h2 id="report-details-title">What to include</h2>
+                    <ul>
+                        <li>Give the version or commit, operating system, client type, plugin, and relevant settings.</li>
+                        <li>Describe the problem, impact, and affected code or download.</li>
+                        <li>Use authorized test accounts and synthetic data where possible. Share redacted evidence.</li>
+                        <li>For a suspicious file, include its origin, date, and checksum if known. Leave it unopened and describe it before attaching anything.</li>
+                    </ul>
+                </section>
+
+                <section id="response" aria-labelledby="response-title">
+                    <h2 id="response-title">Assessment and disclosure</h2>
+                    <p>Maintainers may ask for clarification, patch or disable affected features, correct documentation, or remove harmful downloads. Timing depends on maintainer availability and scope.</p>
+                    <p>Coordinate public disclosure and omit secrets or unnecessary personal data. You can also report abuse to affected providers or competent authorities.</p>
+                </section>
+
+                <section id="scope" aria-labelledby="scope-title">
+                    <h2 id="scope-title">Scope and external components</h2>
+                    <p>Reports can cover current source, distributed builds, external integrations, and older issues that may still affect current releases. Review third-party binaries separately and notify upstream if appropriate.</p>
+                    <p>GitHub’s hosting rules cover abusive content and actively harmful use of security material. <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub Acceptable Use Policies</a> · <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-active-malware-or-exploits">GitHub malware and exploits policy</a></p>
+                </section>
+
+                <section id="responsible-reporting" aria-labelledby="responsible-reporting-title">
+                    <h2 id="responsible-reporting-title">Responsible use</h2>
+                    <p>Illegalcord’s experimental scope includes customization, education, and authorized research. The project rejects malware, unlawful attacks, credential theft, harassment, and unauthorized monitoring. <a href="responsible-use.html">Read the responsible-use page</a> · <a href="https://github.com/ImHisako/Illegalcord/blob/main/README_IT.md">Italian README</a></p>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Illegalcord</strong>
+            <span>Open-source Discord client mod. Use responsibly.</span>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="plugins.html">Plugins</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="security.html">Security</a>
+            <a href="responsible-use.html">Responsible use</a>
+        </div>
+    </footer>
+</body>
+</html>
